@@ -1,0 +1,28 @@
+﻿<Window x:Class="WpfApp8.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Height="400" Width="600">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <ListBox x:Name="NotesListBox" DisplayMemberPath="Title"
+                 SelectionChanged="NotesListBox_SelectionChanged"/>
+
+        <StackPanel Grid.Column="1" Margin="10">
+            <TextBlock Text="Заголовок:"/>
+            <TextBox x:Name="TitleTextBox" Margin="0,5,0,10" />
+
+            <TextBlock Text="Содержимое:"/>
+            <TextBox x:Name="ContentTextBox" Margin="0,5,0,10" AcceptsReturn="True" Height="200"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                <Button Content="Добавить" Width="80" Margin="5" Click="AddNote_Click"/>
+                <Button Content="Сохранить" Width="80" Margin="5" Click="SaveNotes_Click"/>
+                <Button Content="Загрузить" Width="80" Margin="5" Click="LoadNotes_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
